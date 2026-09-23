@@ -1,173 +1,239 @@
 # 自然科 Kahoot 多元評量設計師
 
-協助臺灣國小自然科教師從文字、截圖或教學網站建立題庫，完成評量品質檢核與科學查證，並在明確授權下將既有 `.xlsx` 題庫批次匯入 Kahoot。
+> 臺灣國小自然科的題庫設計、評量驗證與 Kahoot 批次匯入技能
+> A Codex skill for Taiwan elementary science assessment design, validation, and Kahoot batch import.
 
 目前版本：**v1.3.0**
+Current version: **v1.3.0**
 
-## v1.3.0 新增功能
+## 中文說明
 
-- 新增「Kahoot 瀏覽器批次匯入模式」。
-- 接受題庫資料夾、ZIP 壓縮檔或多個 `.xlsx`。
-- 依年級、教學單元與活動名稱逐一建立、命名及儲存 Kahoot。
-- 每個檔案確認成功儲存後才處理下一個，降低漏存及重複建立風險。
-- 產生包含來源檔案、Kahoot 名稱、處理狀態與連結的 `Kahoot_匯入結果.md`。
-- 加入帳號授權、登入、雙重驗證、CAPTCHA、安全確認及錯誤停止規則。
+### 技能簡介
 
-## 四種工作模式
+本技能協助教師把自然科單元、活動、課本截圖或教學網站內容，轉化為具有鑑別度、能診斷迷思概念且適合 Kahoot 使用的互動評量。完成後可輸出 Kahoot 官方 .xlsx 題庫、教師解析、驗證摘要，以及依單元與活動分類的批次檔案。
+
+在使用者明確授權、且已登入 Kahoot 的瀏覽器環境中，本技能也能逐一建立新的 Kahoot、匯入既有 .xlsx 題庫、命名、確認儲存並整理連結清單。
+
+### 四種工作模式
 
 | 模式 | 適用情境 | 主要成果 |
 |---|---|---|
-| 快速互動選題 | 已知教學單元或活動，希望快速建立互動題目 | 候選題目卡、正式題庫、Kahoot `.xlsx` |
+| 快速互動選題 | 已知教學單元或活動，希望快速建立互動題目 | 候選題目卡、正式題庫、Kahoot .xlsx |
 | 截圖／網站批次題庫 | 從課本目錄、課程架構截圖或教學網站擷取多個單元 | 分類題庫、批次索引、驗證摘要、ZIP |
 | 完整評量 | 前測、形成性評量、後測、複習、雙向細目表或結果分析 | 命題藍圖、題目、解析、查證及學習分析 |
-| 瀏覽器批次匯入 | 已有多份 `.xlsx`，需要建立 Kahoot 並取得連結 | 已儲存的 Kahoot 與完整連結清單 |
+| 瀏覽器批次匯入 | 已有多份 .xlsx，需要建立 Kahoot 並取得連結 | 已儲存的 Kahoot 與完整連結清單 |
 
-## 快速開始
+### v1.3.0 新增功能
 
-明確呼叫技能：
+- 支援資料夾、ZIP 或多個 .xlsx 題庫的 Kahoot 瀏覽器批次匯入。
+- 依「年級、教學單元、活動名稱」解析檔名並建立預定測驗名稱。
+- 每個檔案確認成功儲存並取得穩定連結後，才處理下一個檔案。
+- 產生包含來源檔案、Kahoot 名稱、處理狀態與連結的 Kahoot_匯入結果.md。
+- 加入登入、雙重驗證、CAPTCHA、安全確認、重複建立與不可恢復錯誤的停止規則。
 
-```text
+### 快速開始
+
+在 Codex 中呼叫：
+
+~~~text
 $natural-science-kahoot-assessment
-```
+~~~
 
-### 快速建立題庫
+建立題庫：
 
-```text
+~~~text
 快速建立 Kahoot：六年級〈探索天氣變化〉；活動包括氣溫、雲量、風向與降雨觀測。
-```
+~~~
 
-技能會整理核心概念、活動證據與常見迷思，讓教師複選互動內容、題型與候選題目，再完成評量驗證、科學查證及 `.xlsx` 輸出。
+從截圖或網站批次建立：
 
-### 從截圖或網站批次建立題庫
-
-```text
+~~~text
 請從這些課本目錄截圖擷取教學單元與活動名稱，讓我複選後，每個活動各產生一份 Kahoot 題庫。
-```
+~~~
 
-```text
-截圖或網站 → 擷取單元／活動 → 複選項目
-→ 統一設定題型 → 批次驗證 → 分類輸出題庫
-```
+批次匯入已登入的 Kahoot：
 
-### 建立完整評量
-
-```text
-請設計五年級「水溶液」單元的形成性評量，包含命題藍圖、教師解析、迷思診斷與 Kahoot 題庫。
-```
-
-### 批次匯入 Kahoot
-
-```text
+~~~text
 請將這個資料夾內的 Kahoot .xlsx 題庫依序匯入我已登入的 Kahoot，確認每份都儲存成功，最後整理連結清單。
-```
+~~~
 
-## 支援的題型與輸出
+### 題型與輸出
 
-### 題型
+支援是非題、單選題、多選題、概念辨識、迷思概念診斷、圖表／資料判讀、實驗步驟、觀察與推論、生活情境、科學推理及探究設計題。
 
-- 是非題、單選題與多選題
-- 概念辨識與迷思概念診斷題
-- 圖表／資料判讀題
-- 實驗步驟、觀察結果與推論題
-- 生活情境應用、科學推理與探究設計題
+可依環境與使用者需求輸出：
 
-### 輸出
-
-- Kahoot 官方 `.xlsx` 試算表題庫
-- 題目總表、答案表與教師解析
-- 迷思概念與補救教學建議
+- Kahoot 官方 .xlsx 試算表題庫
+- 題目總表、答案表、教師解析與補救教學建議
 - 評量驗證及科學查證摘要
 - PDF、Word、HTML、Markdown 或 CSV
 - 批次索引、批次驗證摘要與 ZIP
 - Kahoot 瀏覽器匯入結果及連結清單
 
-實際可輸出的檔案取決於執行環境中可用的試算表、文件、PDF、簡報與瀏覽器工具。
+### Kahoot 批次匯入 Agent
 
-## Kahoot 瀏覽器批次匯入
+接受的輸入：
 
-### 接受的輸入
-
-- 包含多個 `.xlsx` 題庫的資料夾
-- 含 `.xlsx` 題庫的 ZIP 壓縮檔
-- 多個個別 `.xlsx` 檔案
+- 包含多個 .xlsx 題庫的資料夾
+- 含 .xlsx 題庫的 ZIP 壓縮檔
+- 多個個別 .xlsx 檔案
 - 使用者已登入 Kahoot 的瀏覽器分頁或視窗
 
-題庫可依下列方式命名：
+建議檔名格式：
 
-```text
+~~~text
 三年級_水的變化_水的三態.xlsx
 四年級_天氣變化_雲和霧.xlsx
 五年級_植物世界_植物的繁殖.xlsx
 六年級_天氣變化_颱風與防災.xlsx
-```
+~~~
 
-能可靠解析時，Kahoot 名稱採用：
+預設流程：
 
-```text
-年級｜教學單元｜活動名稱
-```
+~~~text
+盤點並驗證題庫 → 建立新的 Kahoot → 移除確認為空白的預設題
+→ 匯入單一 .xlsx → 命名並確認儲存 → 擷取穩定連結 → 處理下一個檔案
+~~~
 
-### 匯入流程
+安全限制：
 
-```text
-盤點並驗證題庫
-    ↓
-建立新的 Kahoot
-    ↓
-確認並移除預設空白題
-    ↓
-匯入單一 .xlsx
-    ↓
-命名並確認儲存
-    ↓
-擷取穩定連結並更新清單
-    ↓
-處理下一個檔案
-```
+1. 只能使用使用者已授權的 Kahoot 帳號，不索取密碼。
+2. 尚未登入、遇到雙重驗證、驗證碼、CAPTCHA 或安全確認時，暫停並等待使用者完成。
+3. 優先使用 Kahoot 官方 Creator 介面，不假設存在公開 API，也不繞過安全機制。
+4. 依畫面可見文字尋找按鈕，不依賴固定座標。
+5. 每個檔案確認成功儲存後才處理下一個。
+6. 發生無法安全恢復的錯誤時停止批次，不猜測、不覆蓋資料。
 
-每個檔案只有在確認成功儲存並取得穩定連結後，才能標記為「已完成」。如果中途暫停或失敗，仍會交付目前清單，以便從第一個未完成項目繼續。
+完整瀏覽器流程請參閱 [references/kahoot-browser-batch-import.md](references/kahoot-browser-batch-import.md)。
 
-```markdown
-| 順序 | 來源檔案 | Kahoot 名稱 | 狀態 | 連結 | 備註 |
-|---:|---|---|---|---|---|
-| 1 | 三年級_水的變化_水的三態.xlsx | 三年級｜水的變化｜水的三態 | 已完成 | https://... | 已確認儲存 |
-```
+### 評量品質與 Kahoot 格式
 
-## 帳號與操作安全
-
-- 只能操作使用者已授權的 Kahoot 帳號與指定題庫。
-- 不會要求使用者在對話中提供密碼。
-- 尚未登入時會暫停，由使用者在瀏覽器中自行登入。
-- 遇到雙重驗證、驗證碼、CAPTCHA、帳號選擇或安全確認時會等待使用者完成。
-- 不會繞過 Kahoot 的安全機制，也不會假設存在公開 API。
-- 優先使用 Kahoot 官方 Creator 介面，依畫面可見文字及目前狀態操作，不依賴固定座標。
-- 批次匯入只授權建立本批新測驗，不會因此編輯、覆蓋、刪除、分享或公開既有內容。
-- 無法判斷測驗是否已建立或儲存時，不會直接重做，以免產生重複內容。
-- 發生無法安全恢復的錯誤時會停止整批作業，保留進度並回報。
-
-完整流程請參閱 [`references/kahoot-browser-batch-import.md`](references/kahoot-browser-batch-import.md)。
-
-## 評量品質原則
-
-- 每題必須有明確且可辯護的答案；多選題會列出所有正確選項。
+- 每題必須有明確且可辯護的答案；多選題列出全部正確選項。
 - 題目優先評量解釋、應用、資料判讀與科學推理，不只測量記憶。
-- 誘答來自合理的錯誤概念，避免以文字長度、語氣或排列位置暗示答案。
+- 誘答來自合理的錯誤概念，避免用文字長度、語氣或排列位置暗示答案。
 - 圖表與實驗題只使用題目已提供或可靠來源支持的資訊，不虛構數據。
-- 題目完成後先進行評量品質檢核，再逐題查核科學內容。
-- A 級問題未修正前，不會把題庫標記為完成。
-- 未取得學生作答資料時，只標示「預期鑑別重點」，不宣稱已有實際鑑別度。
+- 完成題目後先做評量品質檢核，再逐題查核科學內容；A 級問題未修正前不標記為完成。
+- .xlsx 產生檔不等於已寫入 Kahoot 帳號；線上建立測驗必須有明確授權與已登入瀏覽器。
+- Kahoot 的欄位、字數、時間限制與題型可能更新，產檔前應查閱當次官方說明。
 
-## Kahoot 格式提醒
+### 安裝
 
-- `.xlsx` 是 Kahoot 試算表題庫匯入格式。
-- 產生可匯入檔案不等於已經寫入 Kahoot 帳號。
-- 只有使用者明確要求、已授權瀏覽器操作且自行完成登入後，才會建立線上測驗。
-- Kahoot 的欄位、字數、時間限制與支援題型可能更新，產檔前應查閱當次官方說明。
-- PDF、PowerPoint、Google Slides 與網頁 URL 可作為 Kahoot AI 素材，但不等同於 `.xlsx` 直接匯入。
+在 Codex 中貼上：
 
-## 檔案結構
+~~~text
+請安裝這個技能：
+https://github.com/prayer168/natural-science-kahoot-assessment
+~~~
 
-```text
+或使用 Git：
+
+~~~bash
+git clone https://github.com/prayer168/natural-science-kahoot-assessment.git "$HOME/.codex/skills/natural-science-kahoot-assessment"
+~~~
+
+Windows PowerShell：
+
+~~~powershell
+git clone https://github.com/prayer168/natural-science-kahoot-assessment.git "$env:USERPROFILE\.codex\skills\natural-science-kahoot-assessment"
+~~~
+
+### 隱私
+
+本技能不包含 API 金鑰或個人資料。若提供學生作答資料，請先移除姓名、學號、電子郵件及其他可識別學生身分的欄位。
+
+## English Documentation
+
+### Overview
+
+Natural Science Kahoot Assessment Designer helps Taiwan elementary-school teachers turn science units, activities, textbook screenshots, and teaching websites into interactive assessments. It emphasizes formative assessment, misconception diagnosis, evidence-based reasoning, and age-appropriate language.
+
+The skill can produce Kahoot-compatible .xlsx question banks, teacher answer keys, explanations, validation summaries, and batch indexes. With explicit authorization and a browser already signed in to Kahoot, it can also create new Kahoot quizzes from existing spreadsheets and return a saved-link list.
+
+### Four modes
+
+| Mode | Use it when | Main deliverables |
+|---|---|---|
+| Quick interactive selection | You know the unit or activity and want questions quickly | Candidate cards, finalized questions, Kahoot .xlsx |
+| Screenshot / website batch bank | You need to extract many units or activities | Classified banks, batch index, validation summary, ZIP |
+| Full assessment | You need pre-, formative, post-, review, blueprint, or result analysis | Blueprint, questions, explanations, verification, learning analysis |
+| Browser batch import | You already have multiple .xlsx files and need online Kahoot quizzes | Saved Kahoot quizzes and a complete link list |
+
+### Quick start
+
+Activate the skill:
+
+~~~text
+$natural-science-kahoot-assessment
+~~~
+
+Create a question bank:
+
+~~~text
+Create a Kahoot for Grade 6, “Exploring Weather Changes,” including temperature, cloud cover, wind direction, and rainfall observations.
+~~~
+
+Batch import existing spreadsheets:
+
+~~~text
+Import every Kahoot .xlsx file in this folder into my already-signed-in Kahoot account. Confirm that each quiz is saved, then provide the link list.
+~~~
+
+### Supported inputs and outputs
+
+Inputs may be a folder of .xlsx files, a ZIP archive, multiple spreadsheets, screenshots, teaching-web-page URLs, or a written unit description. Outputs may include Kahoot .xlsx, answer keys, teacher explanations, misconception and remediation notes, PDF, Word, HTML, Markdown, CSV, batch indexes, validation summaries, ZIP archives, and browser-import link reports.
+
+### Kahoot Batch Import Agent
+
+The agent accepts files such as:
+
+~~~text
+Grade3_WaterChanges_StatesOfWater.xlsx
+Grade4_WeatherChanges_CloudsAndFog.xlsx
+Grade5_PlantWorld_PlantReproduction.xlsx
+Grade6_WeatherChanges_TyphoonsAndDisasterPrevention.xlsx
+~~~
+
+For each file it inventories and validates the workbook, creates a new Kahoot, removes only a confirmed blank default question, imports the workbook, names and saves the quiz, captures a stable URL, and then moves to the next file.
+
+Security and authorization rules:
+
+- Use only the user's authorized Kahoot account; never request a password in chat.
+- Pause for sign-in, two-factor authentication, verification codes, CAPTCHA, account selection, or security confirmation.
+- Prefer the official Kahoot Creator interface. Do not assume a public API or bypass security controls.
+- Find controls by visible text and current page state rather than fixed coordinates.
+- Confirm a successful save and stable URL before processing the next workbook.
+- Stop and report when an error cannot be safely recovered; do not guess, overwrite, or create duplicates.
+
+See [references/kahoot-browser-batch-import.md](references/kahoot-browser-batch-import.md) for the detailed browser workflow.
+
+### Assessment quality and format notes
+
+Each question should have one defensible answer, or all correct choices explicitly listed for a multiple-select item. Distractors should represent plausible misconceptions. Questions should favor explanation, application, data interpretation, and scientific reasoning over rote recall.
+
+The .xlsx export is a spreadsheet import artifact; it does not by itself write to a Kahoot account. Online quiz creation requires explicit user authorization and a browser session that the user has already signed in to. Kahoot's supported columns, character limits, time limits, and question types may change, so the current official template and documentation take precedence.
+
+### Installation
+
+In Codex:
+
+~~~text
+Install this skill:
+https://github.com/prayer168/natural-science-kahoot-assessment
+~~~
+
+With Git:
+
+~~~bash
+git clone https://github.com/prayer168/natural-science-kahoot-assessment.git "$HOME/.codex/skills/natural-science-kahoot-assessment"
+~~~
+
+### Privacy
+
+This skill contains no API keys or personal data. Before sharing student response data, remove names, student IDs, email addresses, and other directly identifying fields.
+
+## Repository layout
+
+~~~text
 natural-science-kahoot-assessment/
 ├── SKILL.md
 ├── README.md
@@ -176,29 +242,4 @@ natural-science-kahoot-assessment/
 │   └── openai.yaml
 └── references/
     └── kahoot-browser-batch-import.md
-```
-
-## 安裝
-
-在 Codex 中貼上：
-
-```text
-請安裝這個技能：
-https://github.com/prayer168/natural-science-kahoot-assessment
-```
-
-或使用 Git：
-
-```bash
-git clone https://github.com/prayer168/natural-science-kahoot-assessment.git "$HOME/.codex/skills/natural-science-kahoot-assessment"
-```
-
-Windows PowerShell：
-
-```powershell
-git clone https://github.com/prayer168/natural-science-kahoot-assessment.git "$env:USERPROFILE\.codex\skills\natural-science-kahoot-assessment"
-```
-
-## 隱私
-
-本技能不包含 API 金鑰或個人資料。若提供學生作答資料，建議先移除姓名、學號、電子郵件及其他可識別學生身分的欄位。
+~~~
