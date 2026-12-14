@@ -1,5 +1,7 @@
 ---
 name: natural-science-kahoot-assessment
+metadata:
+  version: 1.3.0
 description: "從文字、截圖或教學網站擷取單元與活動，批次選題、驗證並輸出臺灣國小自然科 Kahoot 題庫；在明確授權下，也可將既有 .xlsx 題庫批次匯入 Kahoot。"
 ---
 
