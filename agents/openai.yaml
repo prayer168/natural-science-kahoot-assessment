@@ -1,5 +1,5 @@
 interface:
   display_name: "自然科 Kahoot 多元評量"
-  short_description: "批次產生、品質驗證及瀏覽器匯入自然科 Kahoot 題庫"
+  short_description: "自然科 Kahoot 命題、Excel 匯入、圖文建題與單人試玩驗證"
   brand_color: "#2F80ED"
-  default_prompt: "使用 $natural-science-kahoot-assessment，從單元資料建立並驗證 Kahoot 題庫；若我提供 .xlsx 且明確授權，協助在已登入的瀏覽器中批次匯入並整理連結。"
+  default_prompt: "使用 $natural-science-kahoot-assessment 設計並驗證自然科題庫。若我要求線上建置與試玩，請用 Excel 和 Playwright 建立私人 Kahoot，逐題試玩並回傳連結及報告。"

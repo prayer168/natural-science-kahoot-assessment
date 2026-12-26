@@ -1,245 +1,65 @@
-# 自然科 Kahoot 多元評量設計師
+# 自然科 Kahoot 命題 Skill v1.4.2
 
-> 臺灣國小自然科的題庫設計、評量驗證與 Kahoot 批次匯入技能
-> A Codex skill for Taiwan elementary science assessment design, validation, and Kahoot batch import.
+把國小自然科教材做成 Kahoot 測驗，從題庫審查、Excel 匯入到投影片與圖表題，最後逐頁核對作答時間、正解和圖片。
 
-目前版本：**v1.3.0**
-Current version: **v1.3.0**
+**[下載完整安裝包 ZIP](https://github.com/prayer168/natural-science-kahoot-assessment/releases/download/v1.4.2/natural-science-kahoot-assessment-1.4.2.zip)**　·　[發布紀錄](https://github.com/prayer168/natural-science-kahoot-assessment/releases/tag/v1.4.2)　·　[工作坊教材與講義](https://prayer168.github.io/science-portal/workshop-20261226/)
 
-## 中文說明
+v1.4.2 改善了截圖逾時、圖片標籤定位與瀏覽器斷線續作。截圖失敗時先確認圖片是否已顯示，避免重複上傳。
 
-### 技能簡介
+## 安裝到 Codex
 
-本技能協助教師把自然科單元、活動、課本截圖或教學網站內容，轉化為具有鑑別度、能診斷迷思概念且適合 Kahoot 使用的互動評量。完成後可輸出 Kahoot 官方 .xlsx 題庫、教師解析、驗證摘要，以及依單元與活動分類的批次檔案。
+1. 下載上方 ZIP 並全部解壓縮。找到直接含有 `SKILL.md` 的 `natural-science-kahoot-assessment` 資料夾。請保留子資料夾。
+2. 將整個資料夾放入下表的技能目錄。若已有同名版本，先把舊版移到技能目錄外備份。若自訂了 `CODEX_HOME`，請用其下的 `skills` 目錄。
+3. 重新啟動 Codex，開啟新對話，貼上第一個範例。若找不到技能，檢查是否多包了一層同名資料夾。
 
-在使用者明確授權、且已登入 Kahoot 的瀏覽器環境中，本技能也能逐一建立新的 Kahoot、匯入既有 .xlsx 題庫、命名、確認儲存並整理連結清單。
+| 系統 | 技能目錄 |
+|---|---|
+| Windows | `%USERPROFILE%\.codex\skills\` |
+| macOS、Linux | `~/.codex/skills/` |
 
-### 四種工作模式
+也可以直接請 Codex 安裝指定版本。
 
-| 模式 | 適用情境 | 主要成果 |
-|---|---|---|
-| 快速互動選題 | 已知教學單元或活動，希望快速建立互動題目 | 候選題目卡、正式題庫、Kahoot .xlsx |
-| 截圖／網站批次題庫 | 從課本目錄、課程架構截圖或教學網站擷取多個單元 | 分類題庫、批次索引、驗證摘要、ZIP |
-| 完整評量 | 前測、形成性評量、後測、複習、雙向細目表或結果分析 | 命題藍圖、題目、解析、查證及學習分析 |
-| 瀏覽器批次匯入 | 已有多份 .xlsx，需要建立 Kahoot 並取得連結 | 已儲存的 Kahoot 與完整連結清單 |
+> 請從 https://github.com/prayer168/natural-science-kahoot-assessment 的 `v1.4.2` 標籤安裝根目錄技能 `natural-science-kahoot-assessment`。先檢查同名版本，保留我的既有修改。安裝後確認 SKILL.md 能被讀取。
 
-### v1.3.0 新增功能
+## 第一次練習
 
-- 支援資料夾、ZIP 或多個 .xlsx 題庫的 Kahoot 瀏覽器批次匯入。
-- 依「年級、教學單元、活動名稱」解析檔名並建立預定測驗名稱。
-- 每個檔案確認成功儲存並取得穩定連結後，才處理下一個檔案。
-- 產生包含來源檔案、Kahoot 名稱、處理狀態與連結的 Kahoot_匯入結果.md。
-- 加入登入、雙重驗證、CAPTCHA、安全確認、重複建立與不可恢復錯誤的停止規則。
+> 請用 `$natural-science-kahoot-assessment` 檢查內附 `examples/plants/plan142.json`。只做本機驗證，列出 Excel 題數、總題數、投影片數、圖表題秒數和正解，先不要操作教師帳號。
 
-### 快速開始
+應有 **3 題 Excel、10 道計分題、2 張投影片、2 張圖表**。3 道匯入題已含在 10 題中。
 
-在 Codex 中呼叫：
+| 圖表題 | 檔案 | 秒數 | 正解 |
+|---|---|---:|---|
+| 第 4 題，乙比甲多捕到幾隻 | [chart1.png](examples/plants/chart1.png) | 30 | 5 隻 |
+| 第 5 題，哪瓶增加最多 | [chart2.png](examples/plants/chart2.png) | 45 | 丙瓶 |
 
-~~~text
-$natural-science-kahoot-assessment
-~~~
+課堂基本版先匯入 [traps.xlsx](examples/plants/traps.xlsx)，再做導入投影片和第 4 題。完整版請依 [完整建題計畫](examples/plants/plan142.json) 排列 12 頁。
 
-建立題庫：
+### 換成自己的單元
 
-~~~text
-快速建立 Kahoot：六年級〈探索天氣變化〉；活動包括氣溫、雲量、風向與降雨觀測。
-~~~
+> 請用 `$natural-science-kahoot-assessment` 依我提供的五年級水溶液教材設計 6 題，附答案、解析與迷思概念。先交付 Excel 和教師審題表，不上傳。
 
-從截圖或網站批次建立：
+### 使用教師帳號建題與試玩
 
-~~~text
-請從這些課本目錄截圖擷取教學單元與活動名稱，讓我複選後，每個活動各產生一份 Kahoot 題庫。
-~~~
+> 請用 `$natural-science-kahoot-assessment` 在我已登入的 Kahoot 教師帳號，依食蟲植物計畫建立私人作品。先查重，再匯入 3 題、補足 10 題和 2 張投影片，核對圖表與作答時間，單人試玩後回報作品網址及未通過項目。
 
-批次匯入已登入的 Kahoot：
+## 本機驗證
 
-~~~text
-請將這個資料夾內的 Kahoot .xlsx 題庫依序匯入我已登入的 Kahoot，確認每份都儲存成功，最後整理連結清單。
-~~~
+在技能目錄使用 Python 3.9 以上執行。可先啟用自己的虛擬環境。
 
-### 題型與輸出
+```sh
+python -m pip install openpyxl Pillow
+python -X utf8 scripts/check_plan.py examples/plants/plan142.json
+```
 
-支援是非題、單選題、多選題、概念辨識、迷思概念診斷、圖表／資料判讀、實驗步驟、觀察與推論、生活情境、科學推理及探究設計題。
+輸出 JSON 應包含 `excel=3`、`questions=10`、`slides=2`、`images=2`。這支指令只讀取計畫檔、試算表及圖片。實際建題還需要具備瀏覽器操作能力的環境。
 
-可依環境與使用者需求輸出：
+## 操作文件
 
-- Kahoot 官方 .xlsx 試算表題庫
-- 題目總表、答案表、教師解析與補救教學建議
-- 評量驗證及科學查證摘要
-- PDF、Word、HTML、Markdown 或 CSV
-- 批次索引、批次驗證摘要與 ZIP
-- Kahoot 瀏覽器匯入結果及連結清單
+- [五種工作模式、批次命題與進階用法](GUIDE.md)
+- [Excel 匯入、建題與單人試玩](references/kahoot-playwright.md)
+- [已有多份試算表時的批次匯入](references/kahoot-browser-batch-import.md)
+- [圖片檢查與中斷續作](references/recovery.md)。若瀏覽器中斷，先確認原作品與檢查點，避免重複建立。
 
-### Kahoot 批次匯入 Agent
+## 課堂使用提醒
 
-接受的輸入：
-
-- 包含多個 .xlsx 題庫的資料夾
-- 含 .xlsx 題庫的 ZIP 壓縮檔
-- 多個個別 .xlsx 檔案
-- 使用者已登入 Kahoot 的瀏覽器分頁或視窗
-
-建議檔名格式：
-
-~~~text
-三年級_水的變化_水的三態.xlsx
-四年級_天氣變化_雲和霧.xlsx
-五年級_植物世界_植物的繁殖.xlsx
-六年級_天氣變化_颱風與防災.xlsx
-~~~
-
-預設流程：
-
-~~~text
-盤點並驗證題庫 → 建立新的 Kahoot → 移除確認為空白的預設題
-→ 匯入單一 .xlsx → 命名並確認儲存 → 擷取穩定連結 → 處理下一個檔案
-~~~
-
-安全限制：
-
-1. 只能使用使用者已授權的 Kahoot 帳號，不索取密碼。
-2. 尚未登入、遇到雙重驗證、驗證碼、CAPTCHA 或安全確認時，暫停並等待使用者完成。
-3. 優先使用 Kahoot 官方 Creator 介面，不假設存在公開 API，也不繞過安全機制。
-4. 依畫面可見文字尋找按鈕，不依賴固定座標。
-5. 每個檔案確認成功儲存後才處理下一個。
-6. 發生無法安全恢復的錯誤時停止批次，不猜測、不覆蓋資料。
-
-完整瀏覽器流程請參閱 [references/kahoot-browser-batch-import.md](references/kahoot-browser-batch-import.md)。
-
-### 評量品質與 Kahoot 格式
-
-- 每題必須有明確且可辯護的答案；多選題列出全部正確選項。
-- 題目優先評量解釋、應用、資料判讀與科學推理，不只測量記憶。
-- 誘答來自合理的錯誤概念，避免用文字長度、語氣或排列位置暗示答案。
-- 圖表與實驗題只使用題目已提供或可靠來源支持的資訊，不虛構數據。
-- 完成題目後先做評量品質檢核，再逐題查核科學內容；A 級問題未修正前不標記為完成。
-- .xlsx 產生檔不等於已寫入 Kahoot 帳號；線上建立測驗必須有明確授權與已登入瀏覽器。
-- Kahoot 的欄位、字數、時間限制與題型可能更新，產檔前應查閱當次官方說明。
-
-### 安裝
-
-在 Codex 中貼上：
-
-~~~text
-請安裝這個技能：
-https://github.com/prayer168/natural-science-kahoot-assessment
-~~~
-
-或使用 Git：
-
-~~~bash
-git clone https://github.com/prayer168/natural-science-kahoot-assessment.git "$HOME/.codex/skills/natural-science-kahoot-assessment"
-~~~
-
-Windows PowerShell：
-
-~~~powershell
-git clone https://github.com/prayer168/natural-science-kahoot-assessment.git "$env:USERPROFILE\.codex\skills\natural-science-kahoot-assessment"
-~~~
-
-### 隱私
-
-本技能不包含 API 金鑰或個人資料。若提供學生作答資料，請先移除姓名、學號、電子郵件及其他可識別學生身分的欄位。
-
-## English Documentation
-
-### Overview
-
-Natural Science Kahoot Assessment Designer helps Taiwan elementary-school teachers turn science units, activities, textbook screenshots, and teaching websites into interactive assessments. It emphasizes formative assessment, misconception diagnosis, evidence-based reasoning, and age-appropriate language.
-
-The skill can produce Kahoot-compatible .xlsx question banks, teacher answer keys, explanations, validation summaries, and batch indexes. With explicit authorization and a browser already signed in to Kahoot, it can also create new Kahoot quizzes from existing spreadsheets and return a saved-link list.
-
-### Four modes
-
-| Mode | Use it when | Main deliverables |
-|---|---|---|
-| Quick interactive selection | You know the unit or activity and want questions quickly | Candidate cards, finalized questions, Kahoot .xlsx |
-| Screenshot / website batch bank | You need to extract many units or activities | Classified banks, batch index, validation summary, ZIP |
-| Full assessment | You need pre-, formative, post-, review, blueprint, or result analysis | Blueprint, questions, explanations, verification, learning analysis |
-| Browser batch import | You already have multiple .xlsx files and need online Kahoot quizzes | Saved Kahoot quizzes and a complete link list |
-
-### Quick start
-
-Activate the skill:
-
-~~~text
-$natural-science-kahoot-assessment
-~~~
-
-Create a question bank:
-
-~~~text
-Create a Kahoot for Grade 6, “Exploring Weather Changes,” including temperature, cloud cover, wind direction, and rainfall observations.
-~~~
-
-Batch import existing spreadsheets:
-
-~~~text
-Import every Kahoot .xlsx file in this folder into my already-signed-in Kahoot account. Confirm that each quiz is saved, then provide the link list.
-~~~
-
-### Supported inputs and outputs
-
-Inputs may be a folder of .xlsx files, a ZIP archive, multiple spreadsheets, screenshots, teaching-web-page URLs, or a written unit description. Outputs may include Kahoot .xlsx, answer keys, teacher explanations, misconception and remediation notes, PDF, Word, HTML, Markdown, CSV, batch indexes, validation summaries, ZIP archives, and browser-import link reports.
-
-### Kahoot Batch Import Agent
-
-The agent accepts files such as:
-
-~~~text
-Grade3_WaterChanges_StatesOfWater.xlsx
-Grade4_WeatherChanges_CloudsAndFog.xlsx
-Grade5_PlantWorld_PlantReproduction.xlsx
-Grade6_WeatherChanges_TyphoonsAndDisasterPrevention.xlsx
-~~~
-
-For each file it inventories and validates the workbook, creates a new Kahoot, removes only a confirmed blank default question, imports the workbook, names and saves the quiz, captures a stable URL, and then moves to the next file.
-
-Security and authorization rules:
-
-- Use only the user's authorized Kahoot account; never request a password in chat.
-- Pause for sign-in, two-factor authentication, verification codes, CAPTCHA, account selection, or security confirmation.
-- Prefer the official Kahoot Creator interface. Do not assume a public API or bypass security controls.
-- Find controls by visible text and current page state rather than fixed coordinates.
-- Confirm a successful save and stable URL before processing the next workbook.
-- Stop and report when an error cannot be safely recovered; do not guess, overwrite, or create duplicates.
-
-See [references/kahoot-browser-batch-import.md](references/kahoot-browser-batch-import.md) for the detailed browser workflow.
-
-### Assessment quality and format notes
-
-Each question should have one defensible answer, or all correct choices explicitly listed for a multiple-select item. Distractors should represent plausible misconceptions. Questions should favor explanation, application, data interpretation, and scientific reasoning over rote recall.
-
-The .xlsx export is a spreadsheet import artifact; it does not by itself write to a Kahoot account. Online quiz creation requires explicit user authorization and a browser session that the user has already signed in to. Kahoot's supported columns, character limits, time limits, and question types may change, so the current official template and documentation take precedence.
-
-### Installation
-
-In Codex:
-
-~~~text
-Install this skill:
-https://github.com/prayer168/natural-science-kahoot-assessment
-~~~
-
-With Git:
-
-~~~bash
-git clone https://github.com/prayer168/natural-science-kahoot-assessment.git "$HOME/.codex/skills/natural-science-kahoot-assessment"
-~~~
-
-### Privacy
-
-This skill contains no API keys or personal data. Before sharing student response data, remove names, student IDs, email addresses, and other directly identifying fields.
-
-## Repository layout
-
-~~~text
-natural-science-kahoot-assessment/
-├── SKILL.md
-├── README.md
-├── VERSION
-├── agents/
-│   └── openai.yaml
-└── references/
-    └── kahoot-browser-batch-import.md
-~~~
+請自行在瀏覽器登入教師帳號。不要把密碼、驗證碼、瀏覽器設定檔或可識別學生的資料放進題庫或提交至 GitHub。平台介面與方案可能改變，請先用小份草稿確認功能。Kahoot! 的商標與服務屬其原權利人。本專案為教師工作坊教材。
