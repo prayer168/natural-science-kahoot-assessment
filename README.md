@@ -1,8 +1,10 @@
-# 自然科 Kahoot 命題 Skill v1.4.2
+# 自然科 Kahoot 命題 Skill v1.4.3
 
 把國小自然科教材做成 Kahoot 測驗，從題庫審查、Excel 匯入到投影片與圖表題，最後逐頁核對作答時間、正解和圖片。
 
-**[下載完整安裝包 ZIP](https://github.com/prayer168/natural-science-kahoot-assessment/releases/download/v1.4.2/natural-science-kahoot-assessment-1.4.2.zip)**　·　[發布紀錄](https://github.com/prayer168/natural-science-kahoot-assessment/releases/tag/v1.4.2)　·　[工作坊教材與講義](https://prayer168.github.io/science-portal/workshop-20261226/)
+**[下載完整安裝包 ZIP](https://github.com/prayer168/natural-science-kahoot-assessment/releases/download/v1.4.3/natural-science-kahoot-assessment-1.4.3.zip)**　·　[發布紀錄](https://github.com/prayer168/natural-science-kahoot-assessment/releases/tag/v1.4.3)　·　[工作坊教材與講義](https://prayer168.github.io/science-portal/workshop-20261226/)
+
+v1.4.3 缺少評量驗證技能時，逐題自檢並分級。缺少查證技能時，直接檢索並開啟可信來源，證據不足時標記尚無法證實。
 
 v1.4.2 改善了截圖逾時、圖片標籤定位與瀏覽器斷線續作。截圖失敗時先確認圖片是否已顯示，避免重複上傳。
 
@@ -19,7 +21,7 @@ v1.4.2 改善了截圖逾時、圖片標籤定位與瀏覽器斷線續作。截�
 
 也可以直接請 Codex 安裝指定版本。
 
-> 請從 https://github.com/prayer168/natural-science-kahoot-assessment 的 `v1.4.2` 標籤安裝根目錄技能 `natural-science-kahoot-assessment`。先檢查同名版本，保留我的既有修改。安裝後確認 SKILL.md 能被讀取。
+> 請從 https://github.com/prayer168/natural-science-kahoot-assessment 的 `v1.4.3` 標籤安裝根目錄技能 `natural-science-kahoot-assessment`。先檢查同名版本，保留我的既有修改。安裝後確認 SKILL.md 能被讀取。
 
 ## 第一次練習
 

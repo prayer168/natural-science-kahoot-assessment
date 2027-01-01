@@ -3,8 +3,12 @@
 > 臺灣國小自然科的題庫設計、評量驗證與 Kahoot 批次匯入技能
 > A Codex skill for Taiwan elementary science assessment design, validation, and Kahoot batch import.
 
-目前版本：**v1.4.2**
-Current version: **v1.4.2**
+目前版本：**v1.4.3**
+Current version: **v1.4.3**
+
+## v1.4.3 驗證備援
+
+缺少評量驗證技能時，逐題自檢並分級。缺少查證技能時，直接檢索並開啟可信來源，證據不足時標記尚無法證實。
 
 ## v1.4.2 圖片與續作
 
